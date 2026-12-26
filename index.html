@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,sans-serif;background:#F8F9FA;color:#1f2933;line-height:1.7}
+.demo{background:#1f2933;color:#fff;text-align:center;padding:8px 16px;font-size:14px}
+header,main{max-width:1100px;margin:auto;padding:20px 16px}
+h1{font-size:34px}
+main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 16px #0000000d;display:flex;flex-direction:column;gap:10px}
+.card.top{border:2px solid #F97316}
+.badge{align-self:flex-start;background:#fff1e6;color:#9a3f06;border-radius:99px;padding:2px 12px;font-weight:600;font-size:13px}
+.price{font-size:28px;font-weight:800}
+button{font:600 15px Cairo,sans-serif;border-radius:12px;padding:10px;cursor:pointer;border:1px solid #d5d9de;background:#fff;color:#1f2933}
+button.main{background:#F97316;border-color:#F97316;color:#1f2933}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:8px;padding:4px 0}
+li i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;flex:none}
+dialog{margin:auto;border:0;border-radius:18px;padding:22px;width:min(92vw,400px);font-family:Cairo,sans-serif}
+dialog::backdrop{background:#0008}
+dialog div{display:flex;gap:6px;margin:12px 0}
+dialog div button{flex:1;font-size:13px}
+dialog button[aria-pressed=true]{border-color:#F97316;background:#fff1e6}
+dialog p{margin:10px 0}
+dialog>button{width:100%;margin-top:8px}
+.hero{max-width:800px;margin:auto;padding:24px 16px;text-align:center}
+.hero h2{font-size:clamp(24px,5vw,38px);line-height:1.5}
+.hero ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:14px;font-weight:600}
+.brand{color:#D97757;font-weight:800;font-size:26px}
+nav{position:fixed;top:40px;right:0;width:180px;padding:10px;z-index:5}
+#links{display:flex;flex-direction:column;gap:6px;background:#fff;padding:8px;border-radius:14px}
+#links button.on{background:#fff1e6;border-color:#F97316}
+#menu{display:none}
+body{padding-right:190px}
+.box,footer{max-width:1068px;margin:16px auto;padding:20px;background:#fff;border-radius:18px;scroll-margin-top:16px}
+footer{text-align:center}footer a{color:inherit}
+@media(max-width:800px){body{padding-right:0}nav{top:auto;bottom:10px;right:10px}#menu{display:block;width:100%}#links{display:none;margin-bottom:6px}#links.open{display:flex}nav{display:flex;flex-direction:column-reverse}footer{padding-bottom:80px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand" id="brand"></div>
+<h1>الباقات</h1>
+<p>الاشتراك على استخدام أدوات الذكاء الاصطناعي. اشتراكات الأدوات نفسها تُشترى من مواقعها الرسمية وغير مشمولة.</p>
+</header>
+<nav id="nav"><button id="menu" aria-expanded="false">☰ القائمة</button><div id="links">
+<button data-go="cards" class="on">الباقات</button><button data-go="compare">مقارنة المنصات</button><button data-go="mine">اشتراكك</button><button data-go="usage">الاستخدام</button><button data-go="pay">طرق الدفع</button><button data-go="contact">تواصل معنا</button></div></nav>
+<section class="hero">
+<h2>ليه تشتري كل أداة لوحدها؟ اشتريهم في باقة واحدة!</h2>
+<p>باقات اشتراك بتغطي من 9 لحد 25 أداة ذكاء اصطناعي. كل ما تختار باقة أكبر، بتاخد أدوات أكتر. اشتراكات الأدوات نفسها غير مشمولة.</p>
+<ul><li>✓ باقة واحدة لكل المنصات</li><li>✓  بالعربي والانجليزي خطوة بخطوة</li><li>✓ تدرج من 9 حتى 25 أداة</li></ul>
+</section>
+<main id="cards"></main>
+<section class="box" id="compare"><h2>مقارنة المنصات</h2><div id="table"></div></section>
+<section class="box" id="mine"><h2>اشتراكك</h2><p>الحالة: غير مفعل</p><button class="main" data-go="cards">اختر باقة</button></section>
+<section class="box" id="usage"><h2>الاستخدام</h2><p>لا يوجد استهلاك لأنه لا يوجد اشتراك مفعل.</p><progress value="0" max="100" aria-label="نسبة الاستهلاك"></progress> 0%</section>
+<section class="box" id="pay"><h2>طرق الدفع</h2><p>هذا نموذج تجريبي: لا يوجد دفع مفعل.</p></section>
+<footer id="contact"><p><a href="#contact">تواصل معنا</a> | <a href="#contact">سياسة الخصوصية</a> | <a href="#contact">الشروط والأحكام</a></p><p>نص تعريفي تجريبي عن الموقع.</p><span class="badge" id="built"></span></footer>
+<dialog id="modal">
+<h2 id="title"></h2>
+<p id="sum"></p>
+<div id="tabs"></div>
+<p id="info" aria-live="polite"></p>
+<input placeholder="الاسم" aria-label="الاسم" style="width:100%;padding:10px;margin-top:8px;border:1px solid #d5d9de;border-radius:12px;font:15px Cairo,sans-serif">
+<input type="tel" placeholder="رقم الموبايل" aria-label="رقم الموبايل" style="width:100%;padding:10px;margin-top:8px;border:1px solid #d5d9de;border-radius:12px;font:15px Cairo,sans-serif">
+<button class="main" id="confirm">تجربة تأكيد الطلب</button>
+<button id="close">إغلاق</button>
+</dialog>
+<script>
+// عدّل البيانات من هنا
+const CONFIG = {
+  siteName: "اسم الموقع",
+  built: "صُنع في 2026",
+  tools: ["ChatGPT","Claude","Gemini","Perplexity","Canva AI","Midjourney","CapCut AI","ElevenLabs","Notion AI",
+    "Adobe Firefly","Runway","Kling AI","Suno","Figma AI",
+    "Cursor","GitHub Copilot","Gamma","HeyGen","Descript","Zapier AI",
+    "Meshy","Luma Dream Machine","Leonardo AI","Pika","NotebookLM"],
+  plans: [
+    {name:"الأساسية", count:9,  price:797,  old:1350,  desc:"للاستخدام اليومي والكتابة والدراسة."},
+    {name:"صناع المحتوى", count:14, price:1750, old:3500,  desc:"للمحتوى والتصميم والفيديو."},
+    {name:"المبرمجين والفرق", count:20, price:3500, old:7000,  desc:"للبرمجة والأتمتة ومشاريع الفرق."},
+    {name:"الشاملة", count:25, price:6970, old:13000, desc:"تدريب على كل الأدوات.", top:true}
+  ],
+  methods: {
+    "فودافون كاش":"رقم : 01080495526 (للتحويل)",
+    "إنستاباي":"غير متوفر الآن.",
+    "بطاقة بنكية":"الدفع بالبطاقة غير متاح حالياً."
+  }
+};
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US") + " ج.م";
+const color = i => `hsl(${i * 47 % 360} 55% 38%)`;
+
+CONFIG.plans.forEach(p => {
+  const c = document.createElement("article");
+  c.className = "card" + (p.top ? " top" : "");
+  c.innerHTML = `<span class="badge">${p.count} منصة${p.top ? " · الأكثر شمولاً" : ""}</span>
+    <h2>${p.name}</h2>
+    <div><span class="price">${fmt(p.price)}</span> <s>${fmt(p.old)}</s></div>
+    <p>${p.desc}</p>
+    <button aria-expanded="false">عرض المنصات</button>
+    <ul hidden>${CONFIG.tools.slice(0, p.count).map((t, i) =>
+      `<li><i style="background:${color(i)}" aria-hidden="true">${t[0]}</i><bdi>${t}</bdi></li>`).join("")}</ul>
+    <button class="main">اشترك الآن</button>`;
+  const [toggle, buy] = c.querySelectorAll("button");
+  const list = c.querySelector("ul");
+  toggle.onclick = () => {
+    list.hidden = !list.hidden;
+    toggle.setAttribute("aria-expanded", !list.hidden);
+    toggle.textContent = list.hidden ? "عرض المنصات" : "إخفاء المنصات";
+  };
+  buy.onclick = () => {
+    $("title").textContent = p.name;
+    $("sum").textContent = "السعر: " + fmt(p.price);
+    $("tabs").firstChild.click();
+    $("modal").showModal();
+  };
+  $("cards").append(c);
+});
+
+Object.entries(CONFIG.methods).forEach(([name, text]) => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => {
+    [...$("tabs").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("info").textContent = text;
+  };
+  $("tabs").append(b);
+});
+$("confirm").onclick = () =>
+  $("info").textContent = "تمت التجربة. رقم طلب وهمي: DEMO-" + Math.floor(100000 + Math.random() * 900000);
+$("close").onclick = () => $("modal").close();
+$("brand").textContent = CONFIG.siteName;
+$("built").textContent = CONFIG.built;
+let prev = 0;
+$("table").innerHTML = CONFIG.plans.map(p => {
+  const added = CONFIG.tools.slice(prev, p.count).join("، ");
+  prev = p.count;
+  return `<p><b>${p.name} (${p.count}):</b> <bdi>${added}</bdi></p>`;
+}).join("");
+$("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("links").classList.toggle("open"));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(b.dataset.go).scrollIntoView({behavior:"smooth"});
+  document.querySelectorAll("#links button").forEach(x => x.classList.toggle("on", x.dataset.go === b.dataset.go));
+  $("links").classList.remove("open");
+  $("menu").setAttribute("aria-expanded", false);
+});
+</script>
+</body>
+</html>
